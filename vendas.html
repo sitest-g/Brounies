@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Registre um pedido, escolha os produtos e acompanhe o pagamento.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Registrar venda | Brownie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <div class="app-shell">
+        <div class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="Brownie, gestão de vendas — ir para a visão geral">
+                <span class="brand-mark" aria-hidden="true">🍫</span>
+                <span><strong>Brownie</strong><small>Gestão de vendas</small></span>
+            </a>
+            <nav aria-label="Menu principal">
+                <p class="nav-label" id="nav-label">Menu principal</p>
+                <ul class="nav-list" aria-labelledby="nav-label"><li><a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span>Visão geral</a></li><li><a class="nav-link" href="vendas.html" aria-current="page"><span class="nav-icon" aria-hidden="true">＋</span>Registrar venda</a></li><li><a class="nav-link" href="pedidos.html"><span class="nav-icon" aria-hidden="true">▤</span>Pedidos</a></li><li><a class="nav-link" href="estoque.html"><span class="nav-icon" aria-hidden="true">▦</span>Estoque</a></li><li><a class="nav-link" href="dividas.html"><span class="nav-icon" aria-hidden="true">◷</span>Dívidas</a></li><li><a class="nav-link" href="pagamentos.html"><span class="nav-icon" aria-hidden="true">＄</span>Pagamentos</a></li><li><a class="nav-link" href="produtos.html"><span class="nav-icon" aria-hidden="true">◇</span>Produtos e preços</a></li><li><a class="nav-link" href="dados.html"><span class="nav-icon" aria-hidden="true">🔒</span>Dados e privacidade</a></li></ul>
+            </nav>
+            <footer class="sidebar-foot">
+                Sistema de controle de vendas.<br>
+                Dados guardados <strong>somente neste navegador</strong>. <a href="dados.html">Saiba mais</a>
+            </footer>
+        </div>
+
+        <div class="main-wrap">
+            <header class="topbar">
+                <div class="topbar-start">
+                    <button class="mobile-menu" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+                    <div>
+                        <p class="topbar-title">Brownie · Registrar venda</p>
+                        <p class="topbar-sub"><time id="today-label"></time></p>
+                    </div>
+                </div>
+                <p class="topbar-right">Painel de gerenciamento</p>
+            </header>
+
+            <main id="conteudo" tabindex="-1">
+                <div class="content">
+                    <noscript><p class="notice error">Este sistema precisa de JavaScript para funcionar. Ative-o no navegador e recarregue a página.</p></noscript>
+                    <div class="page-heading">
+                        <h1>Registrar venda</h1>
+                        <p>Registre um pedido, escolha os produtos e acompanhe o pagamento.</p>
+                    </div>
+
+                    <form id="sale-form" novalidate>
+                        <div id="sale-error" class="notice error" role="alert" tabindex="-1" hidden></div>
+
+                        <fieldset class="card form-section">
+                            <legend>Dados do comprador</legend>
+                            <div class="field">
+                                <label for="customer">Nome do comprador <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></label>
+                                <input id="customer" name="customer" required maxlength="100" autocomplete="off" aria-describedby="customer-help">
+                                <p class="help" id="customer-help">Basta um nome ou apelido para identificar o pedido. Não peça nem registre dados desnecessários.</p>
+                            </div>
+                        </fieldset>
+
+                        <section class="card form-section" aria-labelledby="h-prod">
+                            <h2 id="h-prod">Produtos do pedido</h2>
+                            <div id="sale-lines"></div>
+                            <button class="btn btn-secondary btn-small" type="button" id="add-line"><span aria-hidden="true">＋</span> Adicionar produto</button>
+
+                            <dl class="summary-box" aria-label="Resumo do pedido">
+                                <div class="summary-row"><dt>Subtotal</dt><dd><output id="sale-total"><strong>R$ 0,00</strong></output></dd></div>
+                                <div class="summary-row"><dt>Pagamento recebido agora</dt><dd><output id="sale-paid"><strong>R$ 0,00</strong></output></dd></div>
+                                <div class="summary-row total"><dt>Falta receber</dt><dd><output id="sale-remaining"><strong>R$ 0,00</strong></output></dd></div>
+                            </dl>
+
+                            <div class="field mt-16">
+                                <label for="initial-payment">Valor pago agora (R$)</label>
+                                <input id="initial-payment" name="initialPayment" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-describedby="pay-help pay-error">
+                                <p class="help" id="pay-help">Pode registrar o pedido sem pagamento ou com pagamento parcial.</p>
+                                <p class="field-error" id="pay-error" role="alert"></p>
+                            </div>
+                            <div class="actions">
+                                <button class="btn btn-secondary btn-small" type="button" id="pay-all">Pago por completo</button>
+                            </div>
+
+                            <div class="actions">
+                                <button class="btn btn-primary" type="submit">Confirmar venda</button>
+                                <button class="btn btn-secondary" type="reset">Limpar formulário</button>
+                            </div>
+                        </section>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/core/config.js"></script>
+    <script src="js/core/formatters.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/validation.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/ui.js"></script>
+    <script src="js/pages/vendas.js"></script>
+</body>
+</html>

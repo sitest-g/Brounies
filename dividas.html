@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Pedidos ativos que ainda possuem saldo a receber.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Dívidas em aberto | Brownie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <div class="app-shell">
+        <div class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="Brownie, gestão de vendas — ir para a visão geral">
+                <span class="brand-mark" aria-hidden="true">🍫</span>
+                <span><strong>Brownie</strong><small>Gestão de vendas</small></span>
+            </a>
+            <nav aria-label="Menu principal">
+                <p class="nav-label" id="nav-label">Menu principal</p>
+                <ul class="nav-list" aria-labelledby="nav-label"><li><a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span>Visão geral</a></li><li><a class="nav-link" href="vendas.html"><span class="nav-icon" aria-hidden="true">＋</span>Registrar venda</a></li><li><a class="nav-link" href="pedidos.html"><span class="nav-icon" aria-hidden="true">▤</span>Pedidos</a></li><li><a class="nav-link" href="estoque.html"><span class="nav-icon" aria-hidden="true">▦</span>Estoque</a></li><li><a class="nav-link" href="dividas.html" aria-current="page"><span class="nav-icon" aria-hidden="true">◷</span>Dívidas</a></li><li><a class="nav-link" href="pagamentos.html"><span class="nav-icon" aria-hidden="true">＄</span>Pagamentos</a></li><li><a class="nav-link" href="produtos.html"><span class="nav-icon" aria-hidden="true">◇</span>Produtos e preços</a></li><li><a class="nav-link" href="dados.html"><span class="nav-icon" aria-hidden="true">🔒</span>Dados e privacidade</a></li></ul>
+            </nav>
+            <footer class="sidebar-foot">
+                Sistema de controle de vendas.<br>
+                Dados guardados <strong>somente neste navegador</strong>. <a href="dados.html">Saiba mais</a>
+            </footer>
+        </div>
+
+        <div class="main-wrap">
+            <header class="topbar">
+                <div class="topbar-start">
+                    <button class="mobile-menu" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+                    <div>
+                        <p class="topbar-title">Brownie · Dívidas em aberto</p>
+                        <p class="topbar-sub"><time id="today-label"></time></p>
+                    </div>
+                </div>
+                <p class="topbar-right">Painel de gerenciamento</p>
+            </header>
+
+            <main id="conteudo" tabindex="-1">
+                <div class="content">
+                    <noscript><p class="notice error">Este sistema precisa de JavaScript para funcionar. Ative-o no navegador e recarregue a página.</p></noscript>
+                    <div class="page-heading">
+                        <h1>Dívidas em aberto</h1>
+                        <p>Pedidos ativos que ainda possuem saldo a receber.</p>
+                    </div>
+
+                    <section aria-labelledby="h-div-res">
+                        <h2 id="h-div-res" class="visually-hidden">Resumo das dívidas</h2>
+                        <div class="stats-grid" id="debt-stats"></div>
+                    </section>
+                    <section class="card" aria-labelledby="h-div-lista">
+                        <h2 id="h-div-lista" class="visually-hidden">Lista de dívidas</h2>
+                        <div class="table-wrap" id="debts-table" tabindex="0" role="region" aria-labelledby="h-div-lista"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/core/config.js"></script>
+    <script src="js/core/formatters.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/validation.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/ui.js"></script>
+    <script src="js/pages/dividas.js"></script>
+</body>
+</html>

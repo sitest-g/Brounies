@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Consulte, filtre e atualize pedidos.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Pedidos | Brownie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <div class="app-shell">
+        <div class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="Brownie, gestão de vendas — ir para a visão geral">
+                <span class="brand-mark" aria-hidden="true">🍫</span>
+                <span><strong>Brownie</strong><small>Gestão de vendas</small></span>
+            </a>
+            <nav aria-label="Menu principal">
+                <p class="nav-label" id="nav-label">Menu principal</p>
+                <ul class="nav-list" aria-labelledby="nav-label"><li><a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span>Visão geral</a></li><li><a class="nav-link" href="vendas.html"><span class="nav-icon" aria-hidden="true">＋</span>Registrar venda</a></li><li><a class="nav-link" href="pedidos.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Pedidos</a></li><li><a class="nav-link" href="estoque.html"><span class="nav-icon" aria-hidden="true">▦</span>Estoque</a></li><li><a class="nav-link" href="dividas.html"><span class="nav-icon" aria-hidden="true">◷</span>Dívidas</a></li><li><a class="nav-link" href="pagamentos.html"><span class="nav-icon" aria-hidden="true">＄</span>Pagamentos</a></li><li><a class="nav-link" href="produtos.html"><span class="nav-icon" aria-hidden="true">◇</span>Produtos e preços</a></li><li><a class="nav-link" href="dados.html"><span class="nav-icon" aria-hidden="true">🔒</span>Dados e privacidade</a></li></ul>
+            </nav>
+            <footer class="sidebar-foot">
+                Sistema de controle de vendas.<br>
+                Dados guardados <strong>somente neste navegador</strong>. <a href="dados.html">Saiba mais</a>
+            </footer>
+        </div>
+
+        <div class="main-wrap">
+            <header class="topbar">
+                <div class="topbar-start">
+                    <button class="mobile-menu" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+                    <div>
+                        <p class="topbar-title">Brownie · Pedidos</p>
+                        <p class="topbar-sub"><time id="today-label"></time></p>
+                    </div>
+                </div>
+                <p class="topbar-right">Painel de gerenciamento</p>
+            </header>
+
+            <main id="conteudo" tabindex="-1">
+                <div class="content">
+                    <noscript><p class="notice error">Este sistema precisa de JavaScript para funcionar. Ative-o no navegador e recarregue a página.</p></noscript>
+                    <div class="page-heading">
+                        <h1>Pedidos</h1>
+                        <p>Consulte, filtre, atualize e acompanhe o histórico de pedidos.</p>
+                    </div>
+
+                    <form class="toolbar" id="search-form" role="search" aria-label="Filtrar pedidos">
+                        <div class="field">
+                            <label for="search-orders">Pesquisar por cliente ou número</label>
+                            <input id="search-orders" type="search" autocomplete="off">
+                        </div>
+                        <div class="field narrow">
+                            <label for="filter-status">Situação</label>
+                            <select id="filter-status">
+                                <option value="all">Todos os pedidos</option>
+                                <option value="pending">Pendentes</option>
+                                <option value="paid">Pagos</option>
+                                <option value="cancelled">Cancelados</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-danger" type="button" id="delete-completed-orders">Excluir concluídos (0)</button>
+                    </form>
+                    <p id="result-count" class="help" role="status"></p>
+
+                    <section class="card" aria-label="Lista de pedidos">
+                        <div class="table-wrap" id="orders-table" tabindex="0" role="region" aria-label="Tabela de pedidos"></div>
+                    </section>
+
+                    <dialog id="order-dialog" aria-labelledby="order-dialog-title">
+                        <div class="dialog-inner">
+                            <div class="modal-head">
+                                <h2 id="order-dialog-title">Detalhes do pedido</h2>
+                                <button class="close-btn" type="button" data-close aria-label="Fechar detalhes"><span aria-hidden="true">×</span></button>
+                            </div>
+                            <div id="order-details" class="modal-body"></div>
+                        </div>
+                    </dialog>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/core/config.js"></script>
+    <script src="js/core/formatters.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/validation.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/ui.js"></script>
+    <script src="js/pages/pedidos.js"></script>
+</body>
+</html>

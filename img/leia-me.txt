@@ -1,0 +1,4 @@
+Coloque aqui suas imagens originais:
+  background.jpg  (fundo da área principal)
+  image.jpg       (fundo do menu lateral)
+O site funciona sem elas (usa cores de reserva).
